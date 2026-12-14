@@ -128,9 +128,9 @@ For maintainers:
 
 1. Set the new version in `pyproject.toml`, and turn `Unreleased` in `CHANGELOG.md` into that version.
 2. If the components now need a newer spidder, raise `spidder>=` in `pyproject.toml` to match.
-3. Merge to `main`, then `git tag vX.Y.Z && git push origin vX.Y.Z`.
+3. Merge to `main`. That publishes it.
 
-`.github/workflows/release.yml` runs the checks, makes sure the tag matches the version, builds the package, checks the wheel, and publishes it to PyPI with trusted publishing. No token is stored. spidder's next release then refreshes the copy built into the compiler.
+Once `check` passes on `main`, `.github/workflows/release.yml` sees a version with no `vX.Y.Z` tag. It runs the checks, builds the package, checks the wheel, and publishes it to PyPI with trusted publishing (no token is stored). Then it creates the tag and the GitHub release, with the version's CHANGELOG section as the notes. A merge that leaves the version alone publishes nothing, and a release without its CHANGELOG section fails before publishing. spidder's next release then refreshes the copy built into the compiler.
 
 ## License
 
