@@ -4,6 +4,16 @@ What changed in each release of spidder-ui on
 [PyPI](https://pypi.org/project/spidder-ui/). `pip install -U spidder-ui`
 gets the newest.
 
+## 0.4.0
+
+`Switch` can be disabled. Needs spidder 0.8.0 or newer, as 0.3.0 does.
+
+### Added
+
+- `Switch(..., disabled=True)` locks a switch as it is: it is dimmed, and
+  neither a click, the keyboard nor a click on its label toggles it
+  (#26, by DYYKARE).
+
 ## 0.3.1
 
 A fix for `FileThumbnail`. Needs spidder 0.8.0 or newer, as 0.3.0 does.
