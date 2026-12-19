@@ -32,11 +32,13 @@ def Checkbox(checked: bool, on_change: Callable[[bool], None], label: str, descr
                 className="mt-px flex size-[18px] shrink-0 items-center justify-center rounded-[6px] "
                 "transition duration-150 peer-focus-visible:outline-3 "
                 "peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent/50 "
-                "motion-reduce:transition-none "
+                "motion-reduce:transition-none forced-colors:border forced-colors:border-[color:CanvasText] "
                 + ("" if disabled else "group-active:scale-90 ")
                 + (
                     "bg-accent bg-linear-to-b from-white/15 to-transparent text-accent-contrast ring-1 ring-accent-strong "
-                    "inset-shadow-[0_1px_0_rgb(255_255_255/0.18)] shadow-sm shadow-accent/30"
+                    "inset-shadow-[0_1px_0_rgb(255_255_255/0.18)] shadow-sm shadow-accent/30 "
+                    "forced-colors:forced-color-adjust-none forced-colors:border-[color:CanvasText] "
+                    "forced-colors:bg-[color:CanvasText] forced-colors:text-[color:Canvas]"
                     if checked
                     else "bg-white text-transparent ring-1 ring-zinc-950/15 shadow-[0_1px_2px_rgb(24_24_27/0.05)] "
                     + ("" if disabled else "group-hover:ring-accent/40")
