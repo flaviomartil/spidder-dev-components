@@ -69,13 +69,12 @@ def Table(
     sort_by, set_sort_by = state("")
     descending, set_descending = state(False)
     page, set_page = state(1)
-    shown = sorted(rows, key=lambda row: row[sort_by], reverse=descending) if sort_by else rows
-    pages = max(1, (len(shown) + page_size - 1) // page_size) if page_size else 1
+    pages = max(1, (len(rows) + page_size - 1) // page_size) if page_size else 1
     # Removing rows can leave fewer pages than the one showing.
     current = min(page, pages)
     start = (current - 1) * page_size
-    end = min(start + page_size, len(shown))
-    visible = shown[start:end] if page_size else shown
+    end = min(start + page_size, len(rows))
+    shown = sorted(rows, key=lambda row: row[sort_by], reverse=descending) if sort_by else rows
     return div(
         className=merge_classes(
             "overflow-x-auto rounded-2xl " + SURFACE, className
@@ -167,7 +166,7 @@ def Table(
                                     for column in columns
                                 ],
                             )
-                            for row in visible
+                            for row in (shown[start:end] if page_size else shown)
                         ],
                     ),
                 ],
@@ -189,7 +188,7 @@ def Table(
                 className="flex flex-wrap items-center justify-between gap-3 border-t border-zinc-950/[0.06] px-5 py-3",
                 children=[
                     span(
-                        f"{start + 1}–{end} of {len(shown)}" if end > start + 1 else f"{end} of {len(shown)}",
+                        f"{start + 1}–{end} of {len(rows)}" if end > start + 1 else f"{end} of {len(rows)}",
                         className="text-sm text-zinc-500 tabular-nums",
                     ),
                     Pagination(
