@@ -5,6 +5,7 @@ NAMES = [
     "check", "x", "plus", "minus", "chevron-down", "chevron-up", "chevron-left", "chevron-right",
     "chevrons-up-down", "arrow-right", "info", "success", "warning", "error", "search", "mail",
     "user", "settings", "edit", "copy", "trash", "download", "more", "calendar",
+    "external-link", "eye", "eye-off", "upload", "menu", "bell",
 ]
 
 

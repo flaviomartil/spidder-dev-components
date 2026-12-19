@@ -29,6 +29,12 @@ ICONS = {
     "download": "M12 4v11M7 10l5 5 5-5M5 20h14",
     "more": "M5 12h.01M12 12h.01M19 12h.01",
     "calendar": "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
+    "external-link": "M20 4l-9 9M15 4h5v5M18 14v5H5V5h5",
+    "eye": "M2 12c2.5-4 6-6 10-6s7.5 2 10 6c-2.5 4-6 6-10 6S4.5 16 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
+    "eye-off": "M4 4l16 16M10.6 6.2A9.6 9.6 0 0 1 12 6c4 0 7.5 2 10 6a16.4 16.4 0 0 1-3.4 3.8M6.9 7.9A16 16 0 0 0 2 12c2.5 4 6 6 10 6a9.7 9.7 0 0 0 4.3-1M9.9 9.9a3 3 0 0 0 4.2 4.2",
+    "upload": "M12 16V5M7 10l5-5 5 5M5 20h14",
+    "menu": "M4 7h16M4 12h16M4 17h16",
+    "bell": "M12 3a6 6 0 0 0-6 6v5l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 20a2 2 0 0 0 4 0",
 }
 
 
@@ -37,7 +43,8 @@ def Icon(name: str, size: str = "md", className: str = ""):
     """An icon from the set in `ICONS`, drawn in the current text colour:
     check, x, plus, minus, chevron-down/up/left/right, chevrons-up-down,
     arrow-right, info, success, warning, error, search, mail, user, settings,
-    edit, copy, trash, download, more, calendar. `size` is "sm", "md" or "lg"."""
+    edit, copy, trash, download, more, calendar, external-link, eye, eye-off,
+    upload, menu, bell. `size` is "sm", "md" or "lg"."""
     return svg(
         view_box="0 0 24 24",
         fill="none",
