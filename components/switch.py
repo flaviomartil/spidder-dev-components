@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Callable
 
-from spidder import merge_classes, button, component, div, span
+from spidder import merge_classes, button, component, div, span, unique_id
 
 from .styles import ACCENT_RING
 
@@ -13,7 +13,9 @@ def Switch(checked: bool, on_change: Callable[[bool], None], label: str = "", de
     new state; clicking the label toggles it too. Its knob stretches while
     pressed and springs across.
     `disabled` locks it as it is: it is dimmed, and neither mouse, keyboard nor
-    a click on the label can toggle it."""
+    a click on the label can toggle it. Screen readers read the description
+    after the label."""
+    switch = unique_id("switch")
     return div(
         className=merge_classes(
             "flex w-fit items-start gap-3" + (" cursor-not-allowed opacity-50" if disabled else ""), className
@@ -24,6 +26,7 @@ def Switch(checked: bool, on_change: Callable[[bool], None], label: str = "", de
                 role="switch",
                 aria_checked="true" if checked else "false",
                 aria_label=label if label else None,
+                aria_describedby=f"{switch}-description" if description and label else None,
                 disabled=disabled,
                 on_click=lambda: on_change(not checked) if not disabled else None,
                 className="group/switch relative mt-px inline-flex h-6 w-11 shrink-0 items-center "
@@ -53,7 +56,7 @@ def Switch(checked: bool, on_change: Callable[[bool], None], label: str = "", de
                 on_click=lambda: on_change(not checked) if not disabled else None,
                 children=[
                     span(label, className="text-sm font-medium text-zinc-900"),
-                    span(description, className="text-sm text-zinc-500") if description else None,
+                    span(description, id=f"{switch}-description", className="text-sm text-zinc-500") if description else None,
                 ],
             )
             if label
