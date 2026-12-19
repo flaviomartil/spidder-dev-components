@@ -20,7 +20,7 @@ def Select(value: str, options: list, on_change: Callable[[str], None], label: s
                 children=[
                     select(
                         value=value,
-                        aria_label=label,
+                        aria_label=label if label else None,
                         on_change=on_change,
                         className=merge_classes(
             "h-10 w-full cursor-pointer appearance-none rounded-lg bg-white pr-9 pl-3 text-sm "

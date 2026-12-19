@@ -38,6 +38,8 @@ def Menu(
                 variant=variant,
                 end_icon=icon,
                 className=className,
+                expanded=open,
+                popup="menu",
             ),
             div(on_click=lambda: set_open(False), className="fixed inset-0 z-40") if open else None,
             div(

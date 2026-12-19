@@ -32,6 +32,7 @@ def Table(
     striped: bool = False,
     cell: Callable[[dict, str], Element] = None,
     className: str = "",
+    label: str = "",
 ):
     """A table. `columns` is a list of dicts: `{"key": "name", "label":
     "Name"}`, plus any of:
@@ -56,7 +57,10 @@ def Table(
 
     The lambda can use your component's state. A column only your lambda
     fills needs no value in the rows, if it is not sortable:
-    `{"key": "actions", "label": "", "sortable": False}`."""
+    `{"key": "actions", "label": "", "sortable": False}`. A header with no
+    label is still named, for screen readers, by its key.
+
+    `label` names the table for screen readers, e.g. `label="Team"`."""
     sort_by, set_sort_by = state("")
     descending, set_descending = state(False)
     shown = sorted(rows, key=lambda row: row[sort_by], reverse=descending) if sort_by else rows
@@ -66,6 +70,7 @@ def Table(
         ),
         children=[
             table(
+                aria_label=label if label else None,
                 className="w-full border-collapse text-left text-sm",
                 children=[
                     thead(
@@ -113,7 +118,9 @@ def Table(
                                                 ],
                                             )
                                             if column.get("sortable", True)
-                                            else span(column["label"]),
+                                            else span(column["label"])
+                                            if column["label"]
+                                            else span(column["key"], className="sr-only"),
                                         ],
                                     )
                                     for column in columns

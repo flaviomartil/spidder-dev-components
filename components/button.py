@@ -21,6 +21,8 @@ def Button(
     loading: bool = False,
     end_icon: str = "",
     className: str = "",
+    expanded: Optional[bool] = None,
+    popup: str = "",
 ):
     """A button. `variant` is "primary", "secondary", "soft", "ghost",
     "danger" or "beam" (light travels round its border: for the one action
@@ -29,11 +31,17 @@ def Button(
     `loading=True` shows a spinner and disables it, e.g. `loading=saving`
     with `save, saving, error = post(...)`. `type="submit"` submits its form.
 
+    For a button that shows and hides something, `expanded` says whether
+    it is showing (`expanded=open`), and `popup` what it opens: "menu",
+    "listbox" or "dialog". Screen readers announce both.
+
     Primary and danger buttons catch a sweep of light on hover."""
     return button(
         type=type,
         disabled=disabled or loading,
         aria_busy="true" if loading else None,
+        aria_expanded=None if expanded is None else "true" if expanded else "false",
+        aria_haspopup=popup if popup else None,
         on_click=on_click,
         className=merge_classes(
             "group/button relative isolate inline-flex w-fit shrink-0 cursor-pointer items-center "
