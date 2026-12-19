@@ -33,6 +33,7 @@ def TableDemo():
                 COLUMNS,
                 people,
                 empty="Nobody here",
+                label="Team",
                 striped=striped,
                 # Your own elements in a cell; None keeps the table's own.
                 cell=lambda row, key: Button(

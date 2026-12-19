@@ -21,7 +21,10 @@ def TextField(
 ):
     """A text box with an optional label, hint and leading `icon`. `on_input`
     receives the text on every keystroke. `error` shows the box in red with
-    the message under it, in place of the hint."""
+    the message under it, in place of the hint.
+
+    Without a `label`, screen readers name the box by its `placeholder`:
+    give it one or the other."""
     return label(
         className="group/field flex flex-col gap-1.5",
         children=[
@@ -40,7 +43,7 @@ def TextField(
                         type=type,
                         value=value,
                         placeholder=placeholder,
-                        aria_label=label,
+                        aria_label=label if label else placeholder if placeholder else None,
                         aria_invalid="true" if error else None,
                         on_input=on_input,
                         className=merge_classes(
