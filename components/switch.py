@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Callable
 
-from spidder import merge_classes, button, component, div, span, unique_id
+from spidder import merge_classes, button, component, span, unique_id
 
 from .styles import ACCENT_RING
 
@@ -16,12 +16,17 @@ def Switch(checked: bool, on_change: Callable[[bool], None], label: str = "", de
     a click on the label can toggle it. Screen readers read the description
     after the label."""
     switch = unique_id("switch")
-    return div(
+    # A label around the button: a click on the text presses the switch, and
+    # the text belongs to it, so it is exempt from contrast rules when the
+    # switch is disabled, as WCAG allows.
+    return label(
+        for_=f"{switch}-control",
         className=merge_classes(
             "flex w-fit items-start gap-3" + (" cursor-not-allowed opacity-50" if disabled else ""), className
         ),
         children=[
             button(
+                id=f"{switch}-control",
                 type="button",
                 role="switch",
                 aria_checked="true" if checked else "false",
@@ -53,7 +58,6 @@ def Switch(checked: bool, on_change: Callable[[bool], None], label: str = "", de
             ),
             span(
                 className="flex flex-col gap-0.5 select-none " + ("cursor-not-allowed" if disabled else "cursor-pointer"),
-                on_click=lambda: on_change(not checked) if not disabled else None,
                 children=[
                     span(label, className="text-sm font-medium text-zinc-900"),
                     span(description, id=f"{switch}-description", className="text-sm text-zinc-500") if description else None,
