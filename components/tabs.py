@@ -37,7 +37,7 @@ def Tabs(tabs: list, selected: str, on_select: Callable[[str], None], variant: s
                         "after:h-0.5 after:rounded-full after:transition "
                         + (
                             "text-zinc-950 after:bg-accent forced-colors:after:forced-color-adjust-none "
-                            "forced-colors:after:h-1 forced-colors:after:bg-[color:Highlight]"
+                            "forced-colors:after:h-1 forced-colors:after:bg-[color:CanvasText]"
                             if tab == selected
                             else "text-zinc-600 after:bg-transparent hover:text-zinc-800 hover:after:bg-zinc-300"
                         )
@@ -47,7 +47,7 @@ def Tabs(tabs: list, selected: str, on_select: Callable[[str], None], variant: s
                         "rounded-lg px-3.5 py-1.5 "
                         + (
                             "bg-white text-zinc-950 ring-1 ring-zinc-950/[0.06] forced-colors:forced-color-adjust-none "
-                            "forced-colors:bg-[color:Highlight] forced-colors:text-[color:HighlightText] "
+                            "forced-colors:bg-[color:CanvasText] forced-colors:text-[color:Canvas] "
                             "shadow-[0_1px_2px_rgb(24_24_27/0.08),0_2px_6px_-2px_rgb(24_24_27/0.06)]"
                             if tab == selected
                             else "text-zinc-600 hover:bg-white/60 hover:text-zinc-900"

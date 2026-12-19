@@ -35,7 +35,7 @@ def Progress(value: float, label: str = "", tone: str = "accent", className: str
                         style=f"width: {shown}%",
                         className="relative h-full overflow-hidden rounded-full transition-[width] duration-500 ease-out "
                         "motion-reduce:transition-none forced-colors:forced-color-adjust-none "
-                        "forced-colors:bg-[color:Highlight] forced-colors:bg-none "
+                        "forced-colors:bg-[color:CanvasText] forced-colors:bg-none "
                         + (
                             "bg-linear-to-r from-emerald-400 to-teal-500"
                             if tone == "green"

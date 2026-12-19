@@ -37,8 +37,8 @@ def Checkbox(checked: bool, on_change: Callable[[bool], None], label: str, descr
                 + (
                     "bg-accent bg-linear-to-b from-white/15 to-transparent text-accent-contrast ring-1 ring-accent-strong "
                     "inset-shadow-[0_1px_0_rgb(255_255_255/0.18)] shadow-sm shadow-accent/30 "
-                    "forced-colors:forced-color-adjust-none forced-colors:border-[color:Highlight] "
-                    "forced-colors:bg-[color:Highlight] forced-colors:text-[color:HighlightText]"
+                    "forced-colors:forced-color-adjust-none forced-colors:border-[color:CanvasText] "
+                    "forced-colors:bg-[color:CanvasText] forced-colors:text-[color:Canvas]"
                     if checked
                     else "bg-white text-transparent ring-1 ring-zinc-950/15 shadow-[0_1px_2px_rgb(24_24_27/0.05)] "
                     + ("" if disabled else "group-hover:ring-accent/40")
