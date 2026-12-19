@@ -38,7 +38,7 @@ def Tabs(tabs: list, selected: str, on_select: Callable[[str], None], variant: s
                         + (
                             "text-zinc-950 after:bg-accent"
                             if tab == selected
-                            else "text-zinc-500 after:bg-transparent hover:text-zinc-800 hover:after:bg-zinc-300"
+                            else "text-zinc-600 after:bg-transparent hover:text-zinc-800 hover:after:bg-zinc-300"
                         )
                     )
                     if variant == "underline"
@@ -48,7 +48,7 @@ def Tabs(tabs: list, selected: str, on_select: Callable[[str], None], variant: s
                             "bg-white text-zinc-950 ring-1 ring-zinc-950/[0.06] "
                             "shadow-[0_1px_2px_rgb(24_24_27/0.08),0_2px_6px_-2px_rgb(24_24_27/0.06)]"
                             if tab == selected
-                            else "text-zinc-500 hover:bg-white/60 hover:text-zinc-900"
+                            else "text-zinc-600 hover:bg-white/60 hover:text-zinc-900"
                         )
                     )
                 ),

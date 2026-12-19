@@ -373,7 +373,7 @@ def FilePicker(
                         aria_label=f"Remove {file['name']}",
                         disabled=locked,
                         on_click=lambda: (set_turned_away(""), on_change(None)),
-                        className="flex size-8 shrink-0 items-center justify-center rounded-lg text-zinc-400 transition "
+                        className="flex size-8 shrink-0 items-center justify-center rounded-lg text-zinc-500 transition "
                         "duration-150 hover:bg-red-50 hover:text-red-600 disabled:pointer-events-none disabled:opacity-40 "
                         + ACCENT_RING,
                         children=[Icon("x")],
@@ -554,7 +554,7 @@ def MultiFilePicker(
                                     "bg-zinc-950/55 text-white backdrop-blur-sm transition duration-150 hover:bg-red-600 "
                                     "sm:opacity-0 sm:group-hover/tile:opacity-100 focus-visible:opacity-100 disabled:invisible "
                                     if view == "grid"
-                                    else "flex size-8 shrink-0 items-center justify-center rounded-lg text-zinc-400 "
+                                    else "flex size-8 shrink-0 items-center justify-center rounded-lg text-zinc-500 "
                                     "transition duration-150 hover:bg-red-50 hover:text-red-600 disabled:pointer-events-none "
                                     "disabled:opacity-40 "
                                 )

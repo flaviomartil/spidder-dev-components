@@ -86,7 +86,7 @@ def Dialog(
                                 type="button",
                                 aria_label="Close",
                                 on_click=on_close,
-                                className="absolute top-4 right-4 cursor-pointer rounded-lg p-1.5 text-zinc-400 transition "
+                                className="absolute top-4 right-4 cursor-pointer rounded-lg p-1.5 text-zinc-500 transition "
                                 "hover:rotate-90 hover:bg-zinc-950/5 hover:text-zinc-700 motion-reduce:hover:rotate-0 "
                                 + ACCENT_RING,
                                 children=[Icon("x")],

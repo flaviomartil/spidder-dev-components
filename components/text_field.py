@@ -46,7 +46,7 @@ def TextField(
                         className=merge_classes(
             "h-10 w-full rounded-lg bg-white px-3 text-sm text-zinc-950 "
                         "shadow-[0_1px_2px_rgb(24_24_27/0.05)] ring-1 ring-inset transition duration-150 "
-                        "placeholder:text-zinc-400 focus:outline-4 focus:outline-offset-0 "
+                        "placeholder:text-zinc-500 focus:outline-4 focus:outline-offset-0 "
                         + ("pl-9.5 " if icon else "")
                         + (
                             "ring-red-300 focus:ring-red-500 focus:outline-red-500/15"
