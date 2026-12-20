@@ -10,9 +10,9 @@ release build includes only the ones you use.
 They are developed at https://github.com/spidder-dev/components, one file
 each, and contributions are welcome there.
 
-Components: Button, Badge, Avatar, Card, Stack, Icon, TextField, Textarea, Checkbox,
+Components: Button, Badge, Avatar, Card, Stack, Icon, TextField, Textarea, Checkbox, RadioGroup,
 Switch, Select, Tabs, Alert, Spinner, Skeleton, Progress, Toast, AsyncView,
-Dialog, Drawer and DrawerFooter, Menu, Table and TableCell, FilePicker, MultiFilePicker and
+Dialog, Drawer and DrawerFooter, Accordion, Menu, Table and TableCell, FilePicker, MultiFilePicker and
 FileThumbnail.
 
 The look: zinc greys with one accent colour (near-black unless you set
