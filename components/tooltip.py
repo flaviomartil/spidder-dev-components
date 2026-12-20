@@ -18,10 +18,10 @@ _ARROW = {
 # The few pixels it slides in from, towards the thing it points at, and the
 # move back once shown: along one axis only, as the other centres it.
 _FROM = {
-    "top": "translate-y-1 group-hover/tip:translate-y-0 group-has-[:focus-visible]/tip:translate-y-0",
-    "bottom": "-translate-y-1 group-hover/tip:translate-y-0 group-has-[:focus-visible]/tip:translate-y-0",
-    "left": "translate-x-1 group-hover/tip:translate-x-0 group-has-[:focus-visible]/tip:translate-x-0",
-    "right": "-translate-x-1 group-hover/tip:translate-x-0 group-has-[:focus-visible]/tip:translate-x-0",
+    "top": "translate-y-1 starting:translate-y-1! group-hover/tip:translate-y-0 group-has-[:focus-visible]/tip:translate-y-0",
+    "bottom": "-translate-y-1 starting:-translate-y-1! group-hover/tip:translate-y-0 group-has-[:focus-visible]/tip:translate-y-0",
+    "left": "translate-x-1 starting:translate-x-1! group-hover/tip:translate-x-0 group-has-[:focus-visible]/tip:translate-x-0",
+    "right": "-translate-x-1 starting:-translate-x-1! group-hover/tip:translate-x-0 group-has-[:focus-visible]/tip:translate-x-0",
 }
 
 
@@ -56,9 +56,16 @@ def Tooltip(
             span(
                 role="tooltip",
                 className=merge_classes(
-                    "pointer-events-none absolute z-50 flex w-max max-w-64 items-center gap-2 rounded-lg px-2.5 py-1.5 "
-                    "text-xs/5 font-medium opacity-0 transition-[opacity,translate,scale,visibility] duration-150 "
-                    "ease-out invisible scale-95 motion-reduce:transition-none forced-colors:border "
+                    # Hidden, it is display: none, so a tip near the edge of the
+                    # screen never makes the page scroll sideways. The fade still
+                    # runs: display waits out the transition, and the starting:
+                    # values are where it fades in from (important, or the hover
+                    # rules, which are more specific, would win). Invisible
+                    # until the pause is over, so it cannot catch the pointer.
+                    "pointer-events-none absolute z-50 hidden invisible w-max max-w-64 items-center gap-2 rounded-lg "
+                    "px-2.5 py-1.5 text-xs/5 font-medium opacity-0 transition-[opacity,translate,scale,visibility,display] "
+                    "transition-discrete duration-150 ease-out scale-95 starting:invisible! starting:opacity-0! "
+                    "starting:scale-95! motion-reduce:transition-none forced-colors:border "
                     # A margin of hover round it, so the pointer can cross the gap.
                     "before:absolute before:-inset-2 before:content-[''] "
                     + _PLACE[side]
@@ -67,8 +74,9 @@ def Tooltip(
                     + (
                         " "
                         if dismissed
-                        else " group-hover/tip:pointer-events-auto group-hover/tip:visible group-hover/tip:opacity-100 "
-                        "group-hover/tip:scale-100 group-hover/tip:delay-300 group-has-[:focus-visible]/tip:visible "
+                        else " group-hover/tip:pointer-events-auto group-hover/tip:flex group-hover/tip:visible group-hover/tip:opacity-100 "
+                        "group-hover/tip:scale-100 group-hover/tip:delay-300 group-has-[:focus-visible]/tip:flex "
+                        "group-has-[:focus-visible]/tip:visible "
                         "group-has-[:focus-visible]/tip:opacity-100 group-has-[:focus-visible]/tip:scale-100 "
                     )
                     + (
