@@ -11,7 +11,7 @@ They are developed at https://github.com/spidder-dev/components, one file
 each, and contributions are welcome there.
 
 Components: Button, Badge, Avatar, Card, Stack, Icon, TextField, Textarea, Checkbox, RadioGroup,
-Switch, Select, Tabs, Alert, Spinner, Skeleton, Progress, Toast, Tooltip, AsyncView,
+Switch, Slider, Select, Tabs, Alert, Spinner, Skeleton, Progress, Toast, Tooltip, AsyncView,
 Dialog, Accordion, Menu, Table and TableCell, FilePicker, MultiFilePicker and
 FileThumbnail.
 
