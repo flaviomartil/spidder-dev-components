@@ -15,7 +15,9 @@ from previews.badge import BadgeDemo
 from previews.button import ButtonDemo
 from previews.card import CardDemo
 from previews.checkbox import CheckboxDemo
+from previews.radio_group import RadioGroupDemo
 from previews.dialog import DialogDemo
+from previews.accordion import AccordionDemo
 from previews.file_picker import FilePickerDemo
 from previews.icon import IconDemo
 from previews.menu import MenuDemo
@@ -43,6 +45,7 @@ PAGES = [
     {"title": "TextField", "file": "text_field"},
     {"title": "Textarea", "file": "textarea"},
     {"title": "Checkbox", "file": "checkbox"},
+    {"title": "RadioGroup", "file": "radio_group"},
     {"title": "Switch", "file": "switch"},
     {"title": "Select", "file": "select"},
     {"title": "Tabs", "file": "tabs"},
@@ -53,6 +56,7 @@ PAGES = [
     {"title": "Progress", "file": "progress"},
     {"title": "AsyncView", "file": "async_view"},
     {"title": "Dialog", "file": "dialog"},
+    {"title": "Accordion", "file": "accordion"},
     {"title": "Menu", "file": "menu"},
     {"title": "Table", "file": "table"},
     {"title": "Pagination", "file": "pagination"},
@@ -131,6 +135,7 @@ def Playground():
                     Preview("TextField", "text_field", children=[TextFieldDemo()]),
                     Preview("Textarea", "textarea", children=[TextareaDemo()]),
                     Preview("Checkbox", "checkbox", children=[CheckboxDemo()]),
+                    Preview("RadioGroup", "radio_group", children=[RadioGroupDemo()]),
                     Preview("Switch", "switch", children=[SwitchDemo()]),
                     Preview("Select", "select", children=[SelectDemo()]),
                     Preview("Tabs", "tabs", children=[TabsDemo()]),
@@ -141,6 +146,7 @@ def Playground():
                     Preview("Progress", "progress", children=[ProgressDemo()]),
                     Preview("AsyncView", "async_view", children=[AsyncViewDemo()]),
                     Preview("Dialog", "dialog", children=[DialogDemo()]),
+                    Preview("Accordion", "accordion", children=[AccordionDemo()]),
                     Preview("Menu", "menu", children=[MenuDemo()]),
                     Preview("Table", "table", children=[TableDemo()]),
                     Preview("Pagination", "pagination", children=[PaginationDemo()]),
