@@ -27,6 +27,7 @@ from previews.skeleton import SkeletonDemo
 from previews.spinner import SpinnerDemo
 from previews.stack import StackDemo
 from previews.switch import SwitchDemo
+from previews.slider import SliderDemo
 from previews.table import TableDemo
 from previews.tabs import TabsDemo
 from previews.text_field import TextFieldDemo
@@ -46,6 +47,7 @@ PAGES = [
     {"title": "Checkbox", "file": "checkbox"},
     {"title": "RadioGroup", "file": "radio_group"},
     {"title": "Switch", "file": "switch"},
+    {"title": "Slider", "file": "slider"},
     {"title": "Select", "file": "select"},
     {"title": "Tabs", "file": "tabs"},
     {"title": "Alert", "file": "alert"},
@@ -135,6 +137,7 @@ def Playground():
                     Preview("Checkbox", "checkbox", children=[CheckboxDemo()]),
                     Preview("RadioGroup", "radio_group", children=[RadioGroupDemo()]),
                     Preview("Switch", "switch", children=[SwitchDemo()]),
+                    Preview("Slider", "slider", children=[SliderDemo()]),
                     Preview("Select", "select", children=[SelectDemo()]),
                     Preview("Tabs", "tabs", children=[TabsDemo()]),
                     Preview("Alert", "alert", children=[AlertDemo()]),
