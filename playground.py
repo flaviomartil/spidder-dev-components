@@ -15,6 +15,7 @@ from previews.badge import BadgeDemo
 from previews.button import ButtonDemo
 from previews.card import CardDemo
 from previews.checkbox import CheckboxDemo
+from previews.radio_group import RadioGroupDemo
 from previews.dialog import DialogDemo
 from previews.file_picker import FilePickerDemo
 from previews.icon import IconDemo
@@ -42,6 +43,7 @@ PAGES = [
     {"title": "TextField", "file": "text_field"},
     {"title": "Textarea", "file": "textarea"},
     {"title": "Checkbox", "file": "checkbox"},
+    {"title": "RadioGroup", "file": "radio_group"},
     {"title": "Switch", "file": "switch"},
     {"title": "Select", "file": "select"},
     {"title": "Tabs", "file": "tabs"},
@@ -129,6 +131,7 @@ def Playground():
                     Preview("TextField", "text_field", children=[TextFieldDemo()]),
                     Preview("Textarea", "textarea", children=[TextareaDemo()]),
                     Preview("Checkbox", "checkbox", children=[CheckboxDemo()]),
+                    Preview("RadioGroup", "radio_group", children=[RadioGroupDemo()]),
                     Preview("Switch", "switch", children=[SwitchDemo()]),
                     Preview("Select", "select", children=[SelectDemo()]),
                     Preview("Tabs", "tabs", children=[TabsDemo()]),
