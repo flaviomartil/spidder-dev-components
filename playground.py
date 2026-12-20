@@ -29,6 +29,7 @@ from previews.switch import SwitchDemo
 from previews.table import TableDemo
 from previews.tabs import TabsDemo
 from previews.text_field import TextFieldDemo
+from previews.textarea import TextareaDemo
 from previews.toast import ToastDemo
 
 # The side menu: (title, file), in the order the page shows them.
@@ -40,6 +41,7 @@ PAGES = [
     {"title": "Card", "file": "card"},
     {"title": "Stack", "file": "stack"},
     {"title": "TextField", "file": "text_field"},
+    {"title": "Textarea", "file": "textarea"},
     {"title": "Checkbox", "file": "checkbox"},
     {"title": "RadioGroup", "file": "radio_group"},
     {"title": "Switch", "file": "switch"},
@@ -127,6 +129,7 @@ def Playground():
                     Preview("Card", "card", children=[CardDemo()]),
                     Preview("Stack", "stack", children=[StackDemo()]),
                     Preview("TextField", "text_field", children=[TextFieldDemo()]),
+                    Preview("Textarea", "textarea", children=[TextareaDemo()]),
                     Preview("Checkbox", "checkbox", children=[CheckboxDemo()]),
                     Preview("RadioGroup", "radio_group", children=[RadioGroupDemo()]),
                     Preview("Switch", "switch", children=[SwitchDemo()]),

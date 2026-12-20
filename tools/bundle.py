@@ -38,6 +38,7 @@ ORDER = [
     "card",
     "stack",
     "text_field",
+    "textarea",
     "checkbox",
     "radio_group",
     "switch",
