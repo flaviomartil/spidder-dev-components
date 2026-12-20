@@ -52,6 +52,7 @@ ORDER = [
     "async_view",
     "dialog",
     "date_picker",
+    "drawer",
     "accordion",
     "menu",
     "pagination",

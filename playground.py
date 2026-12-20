@@ -18,6 +18,7 @@ from previews.checkbox import CheckboxDemo
 from previews.radio_group import RadioGroupDemo
 from previews.dialog import DialogDemo
 from previews.date_picker import DatePickerDemo
+from previews.drawer import DrawerDemo
 from previews.accordion import AccordionDemo
 from previews.file_picker import FilePickerDemo
 from previews.icon import IconDemo
@@ -64,6 +65,7 @@ PAGES = [
     {"title": "AsyncView", "file": "async_view"},
     {"title": "Dialog", "file": "dialog"},
     {"title": "DatePicker", "file": "date_picker"},
+    {"title": "Drawer", "file": "drawer"},
     {"title": "Accordion", "file": "accordion"},
     {"title": "Menu", "file": "menu"},
     {"title": "Table", "file": "table"},
@@ -158,6 +160,7 @@ def Playground():
                     Preview("AsyncView", "async_view", children=[AsyncViewDemo()]),
                     Preview("Dialog", "dialog", children=[DialogDemo()]),
                     Preview("DatePicker", "date_picker", children=[DatePickerDemo()]),
+                    Preview("Drawer", "drawer", children=[DrawerDemo()]),
                     Preview("Accordion", "accordion", children=[AccordionDemo()]),
                     Preview("Menu", "menu", children=[MenuDemo()]),
                     Preview("Table", "table", children=[TableDemo()]),
