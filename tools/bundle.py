@@ -53,6 +53,7 @@ ORDER = [
     "date_picker",
     "accordion",
     "menu",
+    "pagination",
     "table",
     "file_picker",
 ]
