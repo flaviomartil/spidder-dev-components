@@ -53,6 +53,7 @@ ORDER = [
     "drawer",
     "accordion",
     "menu",
+    "pagination",
     "table",
     "file_picker",
 ]
