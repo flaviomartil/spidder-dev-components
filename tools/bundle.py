@@ -51,6 +51,7 @@ ORDER = [
     "tooltip",
     "async_view",
     "dialog",
+    "drawer",
     "accordion",
     "menu",
     "pagination",
