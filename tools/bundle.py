@@ -44,6 +44,7 @@ ORDER = [
     "switch",
     "slider",
     "select",
+    "combobox",
     "tabs",
     "alert",
     "toast",
