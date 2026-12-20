@@ -29,6 +29,7 @@ from previews.stack import StackDemo
 from previews.switch import SwitchDemo
 from previews.slider import SliderDemo
 from previews.table import TableDemo
+from previews.pagination import PaginationDemo
 from previews.tabs import TabsDemo
 from previews.text_field import TextFieldDemo
 from previews.textarea import TextareaDemo
@@ -62,6 +63,7 @@ PAGES = [
     {"title": "Accordion", "file": "accordion"},
     {"title": "Menu", "file": "menu"},
     {"title": "Table", "file": "table"},
+    {"title": "Pagination", "file": "pagination"},
     {"title": "FilePicker", "file": "file_picker"},
 ]
 
@@ -153,6 +155,7 @@ def Playground():
                     Preview("Accordion", "accordion", children=[AccordionDemo()]),
                     Preview("Menu", "menu", children=[MenuDemo()]),
                     Preview("Table", "table", children=[TableDemo()]),
+                    Preview("Pagination", "pagination", children=[PaginationDemo()]),
                     Preview("FilePicker", "file_picker", children=[FilePickerDemo()]),
                 ],
             ),

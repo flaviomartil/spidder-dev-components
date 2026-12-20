@@ -52,6 +52,7 @@ ORDER = [
     "dialog",
     "accordion",
     "menu",
+    "pagination",
     "table",
     "file_picker",
 ]
