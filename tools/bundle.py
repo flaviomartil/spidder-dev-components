@@ -42,6 +42,7 @@ ORDER = [
     "checkbox",
     "radio_group",
     "switch",
+    "slider",
     "select",
     "tabs",
     "alert",
