@@ -34,6 +34,7 @@ from previews.tabs import TabsDemo
 from previews.text_field import TextFieldDemo
 from previews.textarea import TextareaDemo
 from previews.toast import ToastDemo
+from previews.tooltip import TooltipDemo
 
 # The side menu: (title, file), in the order the page shows them.
 PAGES = [
@@ -54,6 +55,7 @@ PAGES = [
     {"title": "Tabs", "file": "tabs"},
     {"title": "Alert", "file": "alert"},
     {"title": "Toast", "file": "toast"},
+    {"title": "Tooltip", "file": "tooltip"},
     {"title": "Spinner", "file": "spinner"},
     {"title": "Skeleton", "file": "skeleton"},
     {"title": "Progress", "file": "progress"},
@@ -145,6 +147,7 @@ def Playground():
                     Preview("Tabs", "tabs", children=[TabsDemo()]),
                     Preview("Alert", "alert", children=[AlertDemo()]),
                     Preview("Toast", "toast", children=[ToastDemo()]),
+                    Preview("Tooltip", "tooltip", children=[TooltipDemo()]),
                     Preview("Spinner", "spinner", children=[SpinnerDemo()]),
                     Preview("Skeleton", "skeleton", children=[SkeletonDemo()]),
                     Preview("Progress", "progress", children=[ProgressDemo()]),
