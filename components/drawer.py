@@ -18,7 +18,7 @@ _FLOATING = {
     "left": "inset-y-3 left-3 h-[calc(100dvh-1.5rem)] w-[calc(100%-1.5rem)] rounded-3xl",
     "bottom": "inset-x-3 bottom-3 mx-auto max-h-[85dvh] rounded-3xl",
 }
-_FROM = {
+_SLIDE_FROM = {
     "right": "starting:translate-x-full",
     "left": "starting:-translate-x-full",
     "bottom": "starting:translate-y-full",
@@ -78,7 +78,7 @@ def Drawer(
                     "ease-[cubic-bezier(.32,.72,0,1)] motion-reduce:transition-none forced-colors:border "
                     + (_FLOATING[side] if floating else _PANEL[side])
                     + " "
-                    + _FROM[side]
+                    + _SLIDE_FROM[side]
                     + " "
                     + ("" if side == "bottom" and not floating else _WIDTH[size])
                     + (
