@@ -68,7 +68,7 @@ def Alert(title: str, children=None, tone: str = "info", on_close: Optional[Call
                 type="button",
                 aria_label="Dismiss",
                 on_click=on_close,
-                className="absolute top-3 right-3 cursor-pointer rounded-md p-1 text-zinc-400 transition hover:text-zinc-600 "
+                className="absolute top-3 right-3 cursor-pointer rounded-md p-1 text-zinc-500 transition hover:text-zinc-700 "
                 + ACCENT_RING,
                 children=[Icon("x", size="sm")],
             )
